@@ -1,0 +1,234 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>CASE CLOSED // ABOUT &amp; HOW IT WORKS — FIELD MANUAL</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#F6F5F0",
+            "manila-surface": "#FDFCF7",
+            "manila-subsurface": "#EDE8DF",
+            "dossier-border": "#D2CCC0",
+            "dossier-border-strong": "#121316",
+            "primary": "#121316",
+            "secondary": "#B51A1E",
+            "secondary-hover": "#941317",
+            "secondary-container": "#FDE8E8",
+            "typewriter-ink": "#121316",
+            "typewriter-subtext": "#4F535B",
+            "canvas-base": "#F4F3EE"
+          },
+          fontFamily: {
+            "sans": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #F6F5F0;
+        color: #121316;
+      }
+    }
+    .bg-grid-dossier {
+      background-image: radial-gradient(circle, rgba(18, 19, 22, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .stamp-badge {
+      box-shadow: inset 0 0 0 1.5px currentColor;
+    }
+    .tactile-btn-shadow {
+      box-shadow: 4px 4px 0px #121316;
+    }
+    .tactile-btn-shadow:hover {
+      box-shadow: 2px 2px 0px #121316;
+      transform: translate(2px, 2px);
+    }
+    .tactile-btn-shadow:active {
+      box-shadow: 0px 0px 0px #121316;
+      transform: translate(4px, 4px);
+    }
+    .dossier-card-shadow {
+      box-shadow: 6px 6px 0px rgba(18, 19, 22, 0.15);
+    }
+    .dossier-card-shadow-heavy {
+      box-shadow: 6px 6px 0px #121316;
+    }
+  </style>
+</head>
+<body class="bg-surface font-sans text-primary antialiased min-h-screen flex flex-col">
+<!-- ================= TOP CONTEXT BAR: HEADER ================= -->
+<header class="sticky top-0 h-14 w-full border-b border-dossier-border-strong bg-manila-surface px-6 flex items-center justify-between z-50 flex-shrink-0">
+<!-- Brand Identification -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary text-manila-surface flex items-center justify-center font-mono font-black text-sm tracking-tighter rounded-sm">
+      CC
+    </div>
+<div class="flex items-baseline">
+<span class="font-extrabold text-base tracking-tight text-primary uppercase">CASE CLOSED</span>
+</div>
+</div>
+<!-- Dedicated Navigation Tabs -->
+<nav class="hidden md:flex items-center gap-7 font-mono text-xs font-semibold tracking-wider text-typewriter-subtext uppercase"><a class="text-primary hover:text-secondary flex items-center gap-1.5 transition-colors pb-0.5" href="#"><span class="">HOME</span></a><a class="hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="">GAMES</span><span class="font-mono text-[10px] text-typewriter-subtext">[04]</span></a><a class="bg-primary text-white px-3 py-1 font-bold border-2 border-primary flex items-center gap-1.5 shadow-[2px_2px_0px_#111]" href="#"><span class="w-1.5 h-1.5 bg-secondary inline-block"></span><span class="">ABOUT</span></a><a class="hover:text-primary transition-colors flex items-center gap-2" href="#recruitment"><span class="">AWARDS</span><span class="font-mono text-[10px] font-extrabold bg-[#CC0000] text-white px-2 py-0.5 tracking-normal flex items-center gap-1 border border-primary shadow-[2px_2px_0px_#111]"><span class="">🏆</span> €100 Monthly Prize</span></a></nav>
+<!-- Precinct Action Button -->
+<div class="flex items-center gap-3">
+
+<div class="flex items-center gap-2"><button aria-label="Switch language" class="font-mono text-[11px] font-bold uppercase border border-primary bg-transparent text-primary hover:text-secondary px-2.5 py-1.5 flex items-center gap-1.5 transition-colors cursor-pointer rounded-sm shadow-[2px_2px_0px_#121316]"><span class="material-symbols-outlined text-[14px]">language</span><span class="">[ EN ]</span></button><button aria-label="Toggle theme" class="w-8 h-8 flex items-center justify-center border border-primary bg-transparent text-primary hover:text-secondary transition-colors cursor-pointer rounded-sm shadow-[2px_2px_0px_#121316]"><span class="material-symbols-outlined text-[15px]">contrast</span></button></div><a class="font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 bg-primary hover:bg-secondary text-manila-surface border border-dossier-border-strong transition-colors flex items-center gap-1.5 shadow-[2px_2px_0px_#121316]" href="#">
+<span class="material-symbols-outlined text-[15px]">badge</span>
+<span class="">ENTER PRECINCT</span>
+</a>
+</div>
+</header>
+<!-- ================= HERO SECTION ================= -->
+<div class="w-full bg-surface bg-grid-dossier border-b border-dossier-border-strong"><div class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-10"><div class="flex items-center gap-2 mb-3"></div><h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-primary uppercase leading-tight mb-4">TURNING REAL CITIES INTO TACTICAL CRIME SCENES.</h1><p class="font-sans text-base sm:text-lg text-typewriter-subtext max-w-3xl leading-relaxed mb-8 font-medium">Step away from passive screens and step into active urban mystery. Real streets, physical cipher kits, live wiretaps, and a cynical mafia narrator tracking your every second.</p><div class="relative bg-white border-2 border-primary shadow-[6px_6px_0px_#111] overflow-hidden"><div class="flex flex-wrap items-center justify-between border-b-2 border-primary bg-manila-surface px-4 py-2 font-mono text-xs font-black text-primary"><div class="flex items-center gap-2"><span class="text-secondary">[ CLASSIFIED DECLASSIFIED DOSSIER // DEPUTY DISPATCH ]</span></div><div class="text-typewriter-subtext text-[11px]">GEO-LOC: BLAGOEVGRAD // CENTRAL PRECINCT</div></div><div class="relative w-full max-h-[440px] overflow-hidden bg-manila-subsurface"><img alt="Classified Detective Briefing Dossier" class="w-full h-full object-cover grayscale contrast-125" src="https://lh3.googleusercontent.com/aida/AEtjO1X1kbudxae1JJ8khIJzhB0xeQXJxDHShcUpY7qd0nzVucnXpwdA4GrlDZfACz8EBB_fSMuc9Bs_TU5cDLCiDanL8sHp89mlzHG5ZAC13On1NnoFfzahrUPUQlturV4Bf5TsVIV72QHRKumwjMVDaotbbaSQjD1u4NExgm45fI_aR4cEtqnLXhMOD-ljaJbsWQGB38NUx_wDz9cmBYeX3EvOKlTHz850UpdKa7Kjm05SEYmU5v3jryuUH6Tc"><div class="absolute top-3 left-3 bg-white border-2 border-primary text-primary font-mono text-[10px] font-black px-2.5 py-1 uppercase shadow-[2px_2px_0px_#111]">SPEC: PHYSICAL EVIDENCE VAULT &amp; MAPS</div><div class="absolute bottom-3 right-3 bg-secondary text-white font-mono text-[10px] font-black px-3 py-1 uppercase tracking-wider border-2 border-primary shadow-[2px_2px_0px_#111]">CLEARANCE: LEVEL-2 RESTRICTED</div><div class="absolute bottom-3 left-3 bg-primary text-white font-mono text-[10px] font-bold px-2 py-1 uppercase hidden md:inline-block">FIELD COMMS ENCRYPTION: 142.80 MHZ ACTIVE</div></div></div></div></div>
+<!-- ================= SECTION 1: FEATURED CITY DOSSIERS ================= -->
+<section class="w-full py-16 px-6 lg:px-10 bg-canvas-base border-b border-dossier-border-strong" id="investigations"><div class="max-w-7xl mx-auto"><div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b-2 border-primary"><div><h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight text-primary">HOW "CASE CLOSED" OPERATES</h2></div><div class="inline-flex items-center gap-2 bg-white border-2 border-primary px-3.5 py-2 font-mono text-xs text-primary shadow-[4px_4px_0px_#111]"><span class="material-symbols-outlined text-secondary text-[18px]">verified</span><span class="">Standard Field Deployment Time: <strong>75-120 Mins</strong></span></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-7"><article class="bg-white border-2 border-primary p-8 shadow-[4px_4px_0px_#111] flex flex-col justify-between hover:-translate-y-1 transition-transform"><div class="mb-6"><div class="flex items-center justify-between border-b border-dossier-border pb-3 mb-5"><span class="font-mono font-bold text-secondary text-[11px] tracking-wider">[ STEP 01 // SQUAD SYNC ]</span><span class="font-mono text-typewriter-subtext text-[11px]">Capacity: 2–8 agents</span></div><h3 class="font-sans text-xl font-extrabold tracking-tight text-primary mb-3 leading-snug">Form your squad</h3><p class="font-sans text-sm text-typewriter-subtext leading-relaxed">Assemble 2 to 8 operatives and sync mobile devices via QR code in the digital lobby. Every squad member gets access to the live synchronized countdown timer.</p></div><div class="pt-4 border-t border-dossier-border"><span class="text-[11px] font-sans font-semibold text-secondary block mb-1 uppercase tracking-wider">Tactical prop issued:</span><span class="font-mono text-xs text-primary font-bold">Secure Squad Mesh Link // Freq 142.80 MHz</span></div></article><article class="bg-white border-2 border-primary p-8 shadow-[4px_4px_0px_#111] flex flex-col justify-between hover:-translate-y-1 transition-transform"><div class="mb-6"><div class="flex items-center justify-between border-b border-dossier-border pb-3 mb-5"><span class="font-mono font-bold text-secondary text-[11px] tracking-wider">[ STEP 02 // RECON &amp; CIPHERS ]</span><span class="font-mono text-typewriter-subtext text-[11px]">Field GPS Active</span></div><h3 class="font-sans text-xl font-extrabold tracking-tight text-primary mb-3 leading-snug">Tactical exploration</h3><p class="font-sans text-sm text-typewriter-subtext leading-relaxed">Navigate neighborhood streets using coordinates. Scan real-world landmarks, crack cryptic passwords, and capture evidence photos to advance the investigation.</p></div><div class="pt-4 border-t border-dossier-border"><span class="text-[11px] font-sans font-semibold text-secondary block mb-1 uppercase tracking-wider">Geo-checkpoints:</span><span class="font-mono text-xs text-primary font-bold">Varosha Old Town, Clocktower, Industrial Sector</span></div></article><article class="bg-white border-2 border-primary p-8 shadow-[4px_4px_0px_#111] flex flex-col justify-between hover:-translate-y-1 transition-transform"><div class="mb-6"><div class="flex items-center justify-between border-b border-dossier-border pb-3 mb-5"><span class="font-mono font-bold text-secondary text-[11px] tracking-wider">[ STEP 03 // SURVEILLANCE WATCH ]</span><span class="font-mono text-secondary text-[11px] font-semibold">Strict Penalty</span></div><h3 class="font-sans text-xl font-extrabold tracking-tight text-primary mb-3 leading-snug">Beware the narrator</h3><p class="font-sans text-sm text-typewriter-subtext leading-relaxed">A cynical mafia capo tracks your every decision through wiretaps. Requesting hints or submitting incorrect solutions adds severe time penalties to your squad's record.</p></div><div class="pt-4 border-t border-dossier-border"><span class="text-[11px] font-sans font-semibold text-secondary block mb-1 uppercase tracking-wider">Warning:</span><span class="font-mono text-xs text-primary font-bold">+03:00 Penalty per intel hint // Real-time record</span></div></article><article class="bg-white border-2 border-primary p-8 shadow-[4px_4px_0px_#111] flex flex-col justify-between hover:-translate-y-1 transition-transform"><div class="mb-6"><div class="flex items-center justify-between border-b border-dossier-border pb-3 mb-5"><span class="font-mono font-bold text-secondary text-[11px] tracking-wider">[ STEP 04 // ARTIFACT PAYOUT ]</span><span class="font-mono text-typewriter-subtext text-[11px]">Reward Unlocked</span></div><h3 class="font-sans text-xl font-extrabold tracking-tight text-primary mb-3 leading-snug">Earn the comic &amp; cash</h3><p class="font-sans text-sm text-typewriter-subtext leading-relaxed">Complete the neighborhood trilogy to unlock a custom detective comic woven from your squad's actual photos. Top ranked times compete for the monthly cash bounty.</p></div><div class="pt-4 border-t border-dossier-border"><span class="text-[11px] font-sans font-semibold text-secondary block mb-1 uppercase tracking-wider">Incentive:</span><span class="font-mono text-xs text-primary font-bold">€100 Monthly Bounty Jackpot // 12-Page Comic Artifact</span></div></article></div></div></section>
+<!-- ================= SECTION 2: RECRUITMENT & LIVE AGENT METRICS ================= -->
+<section class="w-full py-16 px-6 lg:px-10 bg-manila-surface border-b border-dossier-border-strong" id="recruitment">
+<div class="max-w-7xl mx-auto">
+<!-- Recruitment Callout Banner -->
+<div class="relative bg-white border-2 border-primary p-8 lg:p-12 mb-12 shadow-[6px_6px_0px_#111]"><div class="absolute -top-3.5 left-6 bg-secondary text-white font-mono text-xs font-black uppercase px-3 py-1 border border-primary shadow-[2px_2px_0px_#111]">■ PRECINCT RECRUITMENT DIRECTIVE // READY FOR DEPLOYMENT?</div><div class="max-w-3xl"><h2 class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-primary leading-tight mb-4">ARE YOU PREPARED TO OWN THE CITY STREETS?</h2><p class="font-sans text-base sm:text-lg text-typewriter-subtext leading-relaxed font-medium mb-8">Join operative squads actively deploying across city sectors. Receive physical evidence kits, wiretap feeds, and unlock monthly cash bounties.</p><div class="p-6 sm:p-8 bg-canvas-base border border-dossier-border mb-6"><div class="font-mono text-xs font-bold text-secondary uppercase tracking-wider mb-4 flex items-center gap-2"><span class="w-2 h-2 bg-secondary inline-block"></span>TELETYPE DISPATCH // SQUAD REGISTRATION TERMINAL</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"><input class="w-full px-4 py-3.5 bg-white font-sans text-sm border border-dossier-border text-primary font-medium focus:outline-none" placeholder="Operative callsign / Squad name" type="text"><input class="w-full px-4 py-3.5 bg-white font-sans text-sm border border-dossier-border text-primary font-medium focus:outline-none" placeholder="Secure agent phone (for SMS ciphers)" type="text"></div><button class="w-full py-4 bg-primary hover:bg-secondary text-white font-sans text-base font-extrabold uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2 border-2 border-primary shadow-[4px_4px_0px_#111] hover:-translate-y-0.5 cursor-pointer"><span class="">ENLIST SQUAD NOW -&gt;</span></button></div></div></div>
+<!-- Live Agent Metrics Grid with 80s/90s Counter Aesthetic -->
+<div>
+<div class="flex items-center justify-between mb-4">
+
+<span class="font-mono text-[10px] text-typewriter-subtext uppercase">SYNCED: T-MINUS 12S</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"><!-- Counter 1 -->
+<div class="bg-primary text-white p-5 border-2 border-primary shadow-[4px_4px_0px_#111] relative overflow-hidden">
+<div class="absolute right-2 top-2 font-mono text-xs opacity-50 text-white font-bold">#TLM-01</div>
+<div class="font-mono text-3xl sm:text-4xl font-black text-white tracking-tight mb-1">
+    1,840+
+  </div>
+<div class="font-mono text-xs font-black uppercase tracking-wider text-manila-subsurface">
+    Active Field Agents
+  </div>
+<div class="mt-3 pt-2 border-t-2 border-white/20 font-mono text-[10px] text-white/70 font-semibold">
+    Registered squads on patrol
+  </div>
+</div>
+<!-- Counter 2 -->
+<div class="bg-primary text-white p-5 border-2 border-primary shadow-[4px_4px_0px_#111] relative overflow-hidden">
+<div class="absolute right-2 top-2 font-mono text-xs opacity-50 text-white font-bold">#TLM-02</div>
+<div class="font-mono text-3xl sm:text-4xl font-black text-white tracking-tight mb-1">
+    420+
+  </div>
+<div class="font-mono text-xs font-black uppercase tracking-wider text-manila-subsurface">
+    Cases Solved This Month
+  </div>
+<div class="mt-3 pt-2 border-t-2 border-white/20 font-mono text-[10px] text-white/70 font-semibold">
+    Sector-wide resolution records
+  </div>
+</div>
+<!-- Counter 3 -->
+<div class="bg-primary text-white p-5 border-2 border-primary shadow-[4px_4px_0px_#111] relative overflow-hidden">
+<div class="absolute right-2 top-2 font-mono text-xs opacity-50 text-white font-bold">#TLM-03</div>
+<div class="font-mono text-3xl sm:text-4xl font-black text-white tracking-tight mb-1">
+    99.2%
+  </div>
+<div class="font-mono text-xs font-black uppercase tracking-wider text-manila-subsurface">
+    Mission Completion Rate
+  </div>
+<div class="mt-3 pt-2 border-t-2 border-white/20 font-mono text-[10px] text-white/70 font-semibold">
+    With live radio backup hotline
+  </div>
+</div>
+<!-- Counter 4 (Monthly Bounty Jackpot) -->
+<div class="bg-secondary text-white p-5 border-2 border-primary shadow-[4px_4px_0px_#111] relative overflow-hidden">
+<div class="absolute right-2 top-2 font-mono text-xs text-white font-black">#BOUNTY</div>
+<div class="font-mono text-3xl sm:text-4xl font-black text-white tracking-tight mb-1">
+    €100
+  </div>
+<div class="font-mono text-xs font-black uppercase tracking-wider text-white">
+    Monthly Bounty Jackpot
+  </div>
+<div class="mt-3 pt-2 border-t-2 border-white/30 font-mono text-[10px] text-white font-bold">
+    Awarded to #1 timed squad each month
+  </div>
+</div></div>
+</div>
+</div>
+</section>
+<!-- ================= FOOTER ================= -->
+<footer class="w-full bg-surface border-t-2 border-primary pt-12 pb-8 px-6 lg:px-10 text-typewriter-subtext font-sans">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-10 pb-8 border-b border-dossier-border">
+<!-- Col 1: Brand Notice -->
+<div class="lg:col-span-2">
+<div class="flex items-center gap-2 mb-3">
+<div class="w-6 h-6 bg-primary text-manila-surface flex items-center justify-center font-mono font-bold text-xs rounded-sm">
+            CC
+          </div>
+<span class="font-extrabold text-base tracking-tight text-primary uppercase">CASE CLOSED</span>
+</div>
+<p class="font-sans text-xs text-typewriter-subtext leading-relaxed max-w-sm mb-4">
+          Tactical street-level detective missions merging mechanical physical props with geolocation audio surveillance.
+        </p>
+<div class="font-mono text-[11px] text-primary font-semibold">
+          DISPATCH RADIO: <span class="text-secondary font-bold">142.80 MHz // SEC-04</span>
+</div>
+</div>
+<!-- Col 2: Games by City -->
+<div>
+<div class="font-mono text-xs font-bold text-primary uppercase tracking-wider mb-3">GAMES BY CITY</div>
+<ul class="space-y-2 font-mono text-xs">
+<li class=""><a class="hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="text-secondary">▸</span> Blagoevgrad [04 Cases]</a></li>
+<li class=""><a class="hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="text-secondary">▸</span> Sofia [Launching Q3]</a></li>
+<li class=""><a class="hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="text-secondary">▸</span> Plovdiv [Old Town Trial]</a></li>
+<li class=""><a class="hover:text-primary transition-colors text-typewriter-subtext opacity-75" href="#">Request New Sector →</a></li>
+</ul>
+</div>
+<!-- Col 3: Intel & Awards -->
+<div>
+<div class="font-mono text-xs font-bold text-primary uppercase tracking-wider mb-3">INTELLIGENCE</div>
+<ul class="space-y-2 font-mono text-xs">
+<li class=""><a class="hover:text-primary transition-colors" href="#">How It Works</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Leaderboard Registry</a></li>
+<li class=""><a class="hover:text-primary transition-colors text-secondary font-bold" href="#">Monthly Awards Rules (€100)</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Squad Booking FAQ</a></li>
+</ul>
+</div>
+<!-- Col 4: Precinct Support -->
+<div>
+<div class="font-mono text-xs font-bold text-primary uppercase tracking-wider mb-3">DISPATCH VAULT</div>
+<ul class="space-y-2 font-mono text-xs">
+<li class=""><a class="hover:text-primary transition-colors" href="#">Field Support Hotline</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Agent Terms &amp; Protocols</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Evidence Vault Access</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Corporate Syndicate Events</a></li>
+</ul>
+</div>
+</div>
+<!-- Legal & Copyright Line -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-typewriter-subtext">
+<div class="">
+        © 2025 CASE CLOSED DETECTIVE BUREAU. ALL RIGHTS RESERVED.
+      </div>
+<div class="flex items-center gap-4">
+
+
+</div>
+</div>
+</div>
+</footer>
+
+
+
+
+
+
+</body></html>

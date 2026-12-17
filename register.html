@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bg" id="html-root">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>&#x420;&#x435;&#x433;&#x438;&#x441;&#x442;&#x440;&#x430;&#x446;&#x438;&#x44F; &#x2014; CASE CLOSED</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
+    <script>
+        (function () {
+            var saved = localStorage.getItem('cc-theme');
+            var sys   = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (saved === null && sys)) document.getElementById('html-root').classList.add('dark');
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script id="tw-cfg">
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: {
+                surface: '#F6F5F0', 'canvas-base': '#F4F3EE',
+                'manila-surface': '#FDFCF7', 'manila-subsurface': '#EDE8DF',
+                primary: '#121316', secondary: '#B51A1E',
+                'typewriter-subtext': '#4F535B'
+            }, fontFamily: { sans: ['Inter','sans-serif'], mono: ['JetBrains Mono','monospace'] } } }
+        };
+    </script>
+    <link rel="stylesheet" href="css/site.css" />
+    <style>
+        .auth-grid { display:grid; grid-template-columns:1fr 1fr; min-height:100vh; }
+        @media(max-width:768px) { .auth-grid { grid-template-columns:1fr; } .auth-panel-left { display:none; } }
+        .dot-grid { background-image: radial-gradient(rgba(18,19,22,0.08) 1px, transparent 1px); background-size: 18px 18px; }
+        .dark .dot-grid { background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px); }
+        .auth-input { width:100%; background:transparent; border:2px solid #D2CCC0; color:#121316; padding:10px 14px; font-size:14px; outline:none; transition:border-color 0.15s; font-family:'Inter',sans-serif; }
+        .dark .auth-input { border-color:#363A46; color:#FDFCF7; }
+        .auth-input:focus { border-color:#B51A1E; }
+        .auth-input::placeholder { color:#9DA2AE; }
+        .auth-label { display:block; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4F535B; margin-bottom:6px; }
+        .dark .auth-label { color:#8D919B; }
+    </style>
+</head>
+<body class="bg-surface dark:bg-[#0D0E11] font-sans min-h-screen">
+
+<div class="auth-grid">
+
+    <!-- LEFT: Atmospheric panel -->
+    <div class="auth-panel-left relative bg-primary dark:bg-[#0D0E11] border-r-2 border-primary dark:border-[#252830] dot-grid overflow-hidden flex flex-col justify-between p-10">
+
+        <div class="absolute -bottom-8 -right-8 font-black font-mono text-[200px] text-white/[0.03] leading-none select-none pointer-events-none">CC</div>
+
+        <a href="index.html" class="flex items-center gap-3 no-underline">
+            <div class="w-10 h-10 bg-secondary flex items-center justify-center font-mono font-black text-base text-white shadow-[3px_3px_0px_rgba(255,255,255,0.15)]">CC</div>
+            <div>
+                <div class="font-black text-sm tracking-tight text-white uppercase">CASE CLOSED</div>
+                <div class="font-mono text-[9px] text-white/40 uppercase tracking-widest">Blagoevgrad</div>
+            </div>
+        </a>
+
+        <div>
+            <div class="font-mono text-xs text-white/40 uppercase tracking-widest mb-4">Нов агент</div>
+            <h1 class="text-4xl font-black text-white uppercase leading-tight mb-5">
+                Стани<br/>агент<br/><span class="text-secondary">днес.</span>
+            </h1>
+            <p class="font-sans text-sm text-white/50 leading-relaxed max-w-xs">
+                Регистрирай се безплатно. Следи резултатите си, получавай XP точки и се бори за €100 месечна награда.
+            </p>
+        </div>
+
+        <div class="space-y-3">
+            <div class="flex items-center gap-3 text-white/60 font-sans text-sm">
+                <span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+                Безплатна регистрация
+            </div>
+            <div class="flex items-center gap-3 text-white/60 font-sans text-sm">
+                <span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+                Персонален комикс след всяка игра
+            </div>
+            <div class="flex items-center gap-3 text-white/60 font-sans text-sm">
+                <span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+                Участие в класацията за €100
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="flex items-center justify-center p-6 sm:p-10 bg-surface dark:bg-[#0D0E11]">
+        <div class="w-full max-w-sm">
+
+            <div class="mb-8">
+                <div class="section-label mb-2">Нов акаунт</div>
+                <h2 class="text-2xl font-black text-primary dark:text-[#FDFCF7] uppercase tracking-tight">Регистрация</h2>
+            </div>
+
+            <form method="post" action="register.html">
+                <input type="hidden" id="ReturnUrl" name="ReturnUrl" value="" />
+
+                <div class="border-l-4 border-secondary bg-secondary/10 px-4 py-3 mb-5 text-sm text-secondary font-sans validation-summary-valid" data-valmsg-summary="true"><ul><li style="display:none"></li>
+</ul></div>
+
+                <div class="mb-4">
+                    <label class="auth-label">Твоето Име</label>
+                    <input class="auth-input" autofocus placeholder="Иван Иванов" type="text" data-val="true" data-val-maxlength="The field Name must be a string or array type with a maximum length of &#x27;100&#x27;." data-val-maxlength-max="100" data-val-required="Name is required." id="Name" maxlength="100" name="Name" value="" />
+                    <span class="text-secondary font-sans text-xs mt-1 block field-validation-valid" data-valmsg-for="Name" data-valmsg-replace="true"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="auth-label">Имейл адрес</label>
+                    <input class="auth-input" type="email" placeholder="ivan@example.com" data-val="true" data-val-email="Invalid email address." data-val-required="Email is required." id="Email" name="Email" value="" />
+                    <span class="text-secondary font-sans text-xs mt-1 block field-validation-valid" data-valmsg-for="Email" data-valmsg-replace="true"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="auth-label">Парола</label>
+                    <input class="auth-input" type="password" placeholder="Минимум 8 символа" data-val="true" data-val-minlength="Password must be at least 6 characters." data-val-minlength-min="6" data-val-required="Password is required." id="Password" name="Password" />
+                    <span class="text-secondary font-sans text-xs mt-1 block field-validation-valid" data-valmsg-for="Password" data-valmsg-replace="true"></span>
+                </div>
+
+                <div class="mb-6">
+                    <label class="auth-label">Потвърди паролата</label>
+                    <input class="auth-input" type="password" placeholder="Повтори паролата" data-val="true" data-val-equalto="Passwords do not match." data-val-equalto-other="*.Password" data-val-required="Please confirm your password." id="ConfirmPassword" name="ConfirmPassword" />
+                    <span class="text-secondary font-sans text-xs mt-1 block field-validation-valid" data-valmsg-for="ConfirmPassword" data-valmsg-replace="true"></span>
+                </div>
+
+                <button type="submit"
+                        class="w-full py-3.5 bg-secondary hover:bg-[#941317] text-white font-mono text-sm font-extrabold uppercase tracking-wider border-2 border-primary dark:border-[#FDFCF7] shadow-[4px_4px_0px_#121316] dark:shadow-[4px_4px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_#121316] transition-all">
+                    Регистрирай се →
+                </button>
+            </form>
+
+            <p class="text-center mt-6 font-sans text-sm text-typewriter-subtext dark:text-[#8D919B]">
+                Вече имаш акаунт?
+                <a class="text-primary dark:text-[#FDFCF7] font-bold hover:text-secondary transition-colors" href="login.html">Влез →</a>
+            </p>
+            <p class="text-center mt-3">
+                <a href="index.html" class="font-mono text-xs text-typewriter-subtext dark:text-[#6B7180] hover:text-primary dark:hover:text-[#FDFCF7] uppercase tracking-wider">← Обратно към сайта</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

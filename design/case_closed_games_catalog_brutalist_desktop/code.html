@@ -1,0 +1,386 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>CASE CLOSED // Tactical Field Dossier Dispatch</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#F6F5F0",
+            "manila-surface": "#FDFCF7",
+            "manila-subsurface": "#EDE8DF",
+            "dossier-border": "#D2CCC0",
+            "dossier-border-strong": "#121316",
+            "primary": "#121316",
+            "secondary": "#B51A1E",
+            "secondary-hover": "#941317",
+            "secondary-container": "#FDE8E8",
+            "typewriter-ink": "#121316",
+            "typewriter-subtext": "#4F535B",
+            "canvas-base": "#F4F3EE"
+          },
+          fontFamily: {
+            "sans": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #F6F5F0;
+        color: #121316;
+      }
+    }
+    .bg-grid-dossier {
+      background-image: radial-gradient(circle, rgba(18, 19, 22, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .stamp-badge {
+      box-shadow: inset 0 0 0 1.5px currentColor;
+    }
+    .tactile-btn-shadow {
+      box-shadow: 4px 4px 0px #121316;
+    }
+    .tactile-btn-shadow:hover {
+      box-shadow: 2px 2px 0px #121316;
+      transform: translate(2px, 2px);
+    }
+    .tactile-btn-shadow:active {
+      box-shadow: 0px 0px 0px #121316;
+      transform: translate(4px, 4px);
+    }
+    .dossier-card-shadow {
+      box-shadow: 6px 6px 0px rgba(18, 19, 22, 0.15);
+    }
+    .dossier-card-shadow-heavy {
+      box-shadow: 6px 6px 0px #121316;
+    }
+  </style>
+</head>
+<body class="bg-surface font-sans text-primary antialiased min-h-screen flex flex-col">
+<!-- ================= TOP CONTEXT BAR: HEADER ================= -->
+<header class="sticky top-0 h-14 w-full border-b border-dossier-border-strong bg-manila-surface px-6 flex items-center justify-between z-50 flex-shrink-0">
+<!-- Brand Identification -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary text-manila-surface flex items-center justify-center font-mono font-black text-sm tracking-tighter rounded-sm">
+      CC
+    </div>
+<div class="flex items-baseline">
+<span class="font-extrabold text-base tracking-tight text-primary uppercase">CASE CLOSED</span>
+</div>
+</div>
+<!-- Dedicated Navigation Tabs -->
+<nav class="hidden md:flex items-center gap-7 font-mono text-xs font-semibold tracking-wider text-typewriter-subtext uppercase"><a class="text-primary hover:text-secondary flex items-center gap-1.5 transition-colors pb-0.5" href="#">
+<span class="">HOME</span>
+</a>
+<a class="bg-primary text-white px-3 py-1 font-bold border-2 border-primary flex items-center gap-1.5 shadow-[2px_2px_0px_#111]" href="#investigations">
+<span class="w-1.5 h-1.5 bg-secondary inline-block"></span>
+<span class="">GAMES</span>
+<span class="font-mono text-[10px] text-white/80">[04]</span>
+</a>
+<a class="hover:text-primary transition-colors" href="#recruitment">
+<span class="">ABOUT</span>
+</a>
+<a class="hover:text-primary transition-colors flex items-center gap-2" href="#recruitment">
+<span class="">AWARDS</span>
+<span class="font-mono text-[10px] font-extrabold bg-[#CC0000] text-white px-2 py-0.5 tracking-normal flex items-center gap-1 border border-primary shadow-[2px_2px_0px_#111]">
+<span class="">🏆</span> €100 Monthly Prize
+  </span>
+</a></nav>
+<!-- Precinct Action Button -->
+<div class="flex items-center gap-3">
+
+<div class="flex items-center gap-2"><button class="font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-1.5 bg-transparent border border-primary text-primary hover:bg-manila-subsurface transition-colors flex items-center gap-1.5 rounded-sm shadow-[2px_2px_0px_#121316]" title="Change Language"><span class="material-symbols-outlined text-[14px]">language</span><span class="">[ EN ]</span></button><button class="font-mono p-1.5 bg-transparent border border-primary text-primary hover:bg-manila-subsurface transition-colors flex items-center justify-center rounded-sm shadow-[2px_2px_0px_#121316]" title="Toggle Theme"><span class="material-symbols-outlined text-[15px]">contrast</span></button></div><a class="font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 bg-primary hover:bg-secondary text-manila-surface border border-dossier-border-strong transition-colors flex items-center gap-1.5 shadow-[2px_2px_0px_#121316]" href="#">
+<span class="material-symbols-outlined text-[15px]">badge</span>
+<span class="">ENTER PRECINCT</span>
+</a>
+</div>
+</header>
+<!-- ================= HERO SECTION ================= -->
+<div class="w-full bg-surface bg-grid-dossier border-b border-dossier-border-strong"><div class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-8">
+<!-- Brutalist Monospace Accent Tag -->
+<div class="flex items-center gap-2 mb-3">
+
+
+</div>
+<!-- Massive Brutalist Comic H1 Title -->
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-primary uppercase leading-tight mb-4">
+    AVAILABLE CASE FILES
+  </h1>
+<!-- Explanatory Subtitle -->
+<p class="font-sans text-base sm:text-lg text-typewriter-subtext max-w-3xl leading-relaxed mb-8 font-medium">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque hendrerit sagittis odio, nec elementum elit mollis quis. Curabitur mattis fringilla dolor, sed dignissim mi lobortis nec.&nbsp;</p>
+<!-- Filter & Sector Selection Row (Harsh Rectangular Buttons) -->
+<div class="flex flex-wrap items-center gap-3 pt-2 pb-2">
+<button class="px-4 py-2 font-mono text-xs font-black uppercase tracking-wider bg-primary text-white border-2 border-primary shadow-[4px_4px_0px_#111] transition-all hover:translate-x-0.5 hover:translate-y-0.5">
+      [ ALL CASES (99+) ]
+    </button>
+<button class="px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider bg-white text-primary hover:bg-manila-subsurface border-2 border-primary shadow-[4px_4px_0px_#111] transition-all hover:translate-x-0.5 hover:translate-y-0.5">
+      [ BLAGOEVGRAD]
+    </button>
+<button class="px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider bg-white text-primary hover:bg-manila-subsurface border-2 border-primary shadow-[4px_4px_0px_#111] transition-all hover:translate-x-0.5 hover:translate-y-0.5">
+      [ SOFIA ]
+    </button>
+<button class="px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider bg-white text-primary hover:bg-manila-subsurface border-2 border-primary shadow-[4px_4px_0px_#111] transition-all hover:translate-x-0.5 hover:translate-y-0.5">
+      [ PLOVDIV ]
+    </button>
+<button class="px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider bg-white text-primary hover:bg-manila-subsurface border-2 border-primary shadow-[4px_4px_0px_#111] transition-all hover:translate-x-0.5 hover:translate-y-0.5">
+      [ VARNA ]
+    </button>
+</div>
+</div>
+<!-- Analog Wiretap Scrubber Strip -->
+</div>
+<!-- ================= SECTION 1: FEATURED CITY DOSSIERS ================= -->
+<section class="w-full py-16 px-6 lg:px-10 bg-canvas-base border-b border-dossier-border-strong" id="investigations"><div class="max-w-7xl mx-auto">
+<!-- Section Top Metadata Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b-2 border-primary">
+<div>
+
+<h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-primary">
+        TACTICAL DOSSIERS READY FOR DEPLOYMENT
+      </h2>
+</div>
+<div class="inline-flex items-center gap-2 bg-white border-2 border-primary px-3.5 py-2 font-mono text-xs text-primary shadow-[4px_4px_0px_#111]">
+<span class="material-symbols-outlined text-secondary text-[18px]">qr_code_scanner</span>
+
+</div>
+</div>
+<!-- Monthly Bounty High-Contrast Brutalist Banner -->
+<div class="mb-10 p-4 sm:p-5 bg-secondary text-white border-2 border-primary shadow-[4px_4px_0px_#111] flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 bg-white animate-ping flex-shrink-0 hidden sm:inline-block"></span>
+<div class="font-mono font-black text-xs sm:text-sm tracking-wider uppercase">
+        ● BUREAU COMPETITIVE DIVISION — FASTEST SQUAD WINS THE €100 MONTHLY BOUNTY
+      </div>
+</div>
+<a class="font-mono text-xs font-black uppercase tracking-wider bg-white hover:bg-manila-surface text-primary px-4 py-2 border-2 border-primary shadow-[2px_2px_0px_#111] transition-all whitespace-nowrap" href="#recruitment">
+      [ VIEW LIVE LEADERBOARD → ]
+    </a>
+</div>
+<!-- Responsive 4-Column Brutalist Dossier Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1: Municipal Clockwork Heist -->
+<article class="bg-white border-2 border-primary p-6 sm:p-7 shadow-[4px_4px_0px_#111] flex flex-col justify-between hover:-translate-y-1 transition-transform">
+  <div>
+    <!-- Header -->
+    <div class="flex items-center justify-between pb-3 mb-4 font-mono text-xs border-b border-dossier-border">
+      <span class="font-bold text-secondary tracking-wider">DOSSIER #01 // CENTER</span>
+      <span class="font-bold text-primary">★ 4.9/5 <span class="text-typewriter-subtext font-normal">(510+)</span></span>
+    </div>
+    <!-- Visual sketch/icon area (clean, unboxed) -->
+    <div class="relative h-36 bg-canvas-base rounded-sm mb-5 flex flex-col items-center justify-center text-center p-4">
+      <span class="material-symbols-outlined text-4xl text-primary mb-1">schedule</span>
+      <span class="font-sans text-xs font-semibold tracking-tight text-typewriter-subtext">Municipal Bell Mechanism</span>
+      <div class="absolute top-2 left-2 text-[10px] font-mono text-typewriter-subtext">
+        Central Square // Bell Tower
+      </div>
+      <div class="absolute bottom-2 right-2 font-mono text-[10px] font-bold text-secondary">
+        Difficulty: 4/5
+      </div>
+    </div>
+    <!-- Card Body: Sentence case and Inter font -->
+    <div class="font-mono text-xs font-bold text-secondary mb-1">
+      Blagoevgrad — Center
+    </div>
+    <h3 class="font-sans text-lg font-bold tracking-tight text-primary mb-2 leading-snug">
+      The Municipal Clockwork Heist
+    </h3>
+    <p class="font-sans text-sm text-typewriter-subtext leading-relaxed mb-6 font-normal">
+      Infiltrate the historical bell tower mechanism to recover hidden surveillance tapes before the stroke of midnight.
+    </p>
+  </div>
+  <div>
+    <!-- Stats Row: Open key-value items with muted labels and no heavy inner grid borders -->
+    <div class="flex items-center justify-between py-3 mb-5 border-t border-dossier-border font-mono">
+      <div>
+        <span class="text-typewriter-subtext block text-[10px] uppercase tracking-wider">Price</span>
+        <span class="font-bold text-xs text-primary">$24 / agent</span>
+      </div>
+      <div>
+        <span class="text-typewriter-subtext block text-[10px] uppercase tracking-wider">Time</span>
+        <span class="font-bold text-xs text-primary">90 mins</span>
+      </div>
+      <div>
+        <span class="text-typewriter-subtext block text-[10px] uppercase tracking-wider">Squad</span>
+        <span class="font-bold text-xs text-primary">2–5 agents</span>
+      </div>
+    </div>
+    <!-- Action Button: Boldest, clearest interactive element -->
+    <a class="w-full py-3 bg-primary hover:bg-secondary text-white font-mono text-xs font-black uppercase tracking-wider text-center transition-colors flex items-center justify-center gap-1.5 border-2 border-primary shadow-[4px_4px_0px_#111]" href="#">
+      <span class="">DEPLOY SQUAD →</span>
+    </a>
+  </div>
+</article>
+
+<!-- Card 2: Chemical Shadow at District 4 -->
+</div>
+</div></section>
+<!-- ================= SECTION 2: RECRUITMENT & LIVE AGENT METRICS ================= -->
+<section class="w-full py-16 px-6 lg:px-10 bg-manila-surface border-b border-dossier-border-strong" id="recruitment">
+<div class="max-w-7xl mx-auto">
+<!-- Recruitment Callout Banner -->
+<div class="relative bg-white border-2 border-primary p-8 lg:p-12 mb-12 shadow-[6px_6px_0px_#111]">
+<div class="absolute -top-3.5 left-6 bg-secondary text-white font-mono text-xs font-black uppercase px-3 py-1 border border-primary shadow-[2px_2px_0px_#111]">
+    PRECINCT ENLISTMENT DIRECTIVE
+  </div>
+<div class="max-w-3xl">
+<h2 class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-primary leading-tight mb-4">
+      WHY DON'T YOU BECOME AN AGENT YOURSELF?
+    </h2>
+<p class="font-sans text-base sm:text-lg text-typewriter-subtext leading-relaxed font-medium mb-8">
+      Step away from digital screens and into real asphalt. Armed with physical cipher wheels, cryptic dead-drops, and audio wiretaps, your squad owns the city streets.
+    </p>
+<div class="flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-secondary hover:bg-secondary-hover text-white font-mono text-sm sm:text-base font-black uppercase tracking-wider border-2 border-primary shadow-[4px_4px_0px_#111] transition-all hover:translate-x-0.5 hover:translate-y-0.5" href="#">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span class="">REGISTER DETECTIVE SQUAD</span>
+</a>
+<div class="font-mono text-xs text-typewriter-ink font-bold flex items-center gap-2 bg-manila-surface px-3 py-2 border-2 border-primary shadow-[2px_2px_0px_#111]">
+<span class="w-2.5 h-2.5 bg-secondary inline-block"></span>
+<span class="">Instant Dispatch Activation via Email // 24/7 Field Support</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Agent Metrics Grid with 80s/90s Counter Aesthetic -->
+<div>
+<div class="flex items-center justify-between mb-4">
+
+<span class="font-mono text-[10px] text-typewriter-subtext uppercase">SYNCED: T-MINUS 12S</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"><!-- Counter 1 -->
+<div class="bg-primary text-white p-5 border-2 border-primary shadow-[4px_4px_0px_#111] relative overflow-hidden">
+<div class="absolute right-2 top-2 font-mono text-xs opacity-50 text-white font-bold">#TLM-01</div>
+<div class="font-mono text-3xl sm:text-4xl font-black text-white tracking-tight mb-1">
+    1,840+
+  </div>
+<div class="font-mono text-xs font-black uppercase tracking-wider text-manila-subsurface">
+    Active Field Agents
+  </div>
+<div class="mt-3 pt-2 border-t-2 border-white/20 font-mono text-[10px] text-white/70 font-semibold">
+    Registered squads on patrol
+  </div>
+</div>
+<!-- Counter 2 -->
+<div class="bg-primary text-white p-5 border-2 border-primary shadow-[4px_4px_0px_#111] relative overflow-hidden">
+<div class="absolute right-2 top-2 font-mono text-xs opacity-50 text-white font-bold">#TLM-02</div>
+<div class="font-mono text-3xl sm:text-4xl font-black text-white tracking-tight mb-1">
+    420+
+  </div>
+<div class="font-mono text-xs font-black uppercase tracking-wider text-manila-subsurface">
+    Cases Solved This Month
+  </div>
+<div class="mt-3 pt-2 border-t-2 border-white/20 font-mono text-[10px] text-white/70 font-semibold">
+    Sector-wide resolution records
+  </div>
+</div>
+<!-- Counter 3 -->
+<div class="bg-primary text-white p-5 border-2 border-primary shadow-[4px_4px_0px_#111] relative overflow-hidden">
+<div class="absolute right-2 top-2 font-mono text-xs opacity-50 text-white font-bold">#TLM-03</div>
+<div class="font-mono text-3xl sm:text-4xl font-black text-white tracking-tight mb-1">
+    99.2%
+  </div>
+<div class="font-mono text-xs font-black uppercase tracking-wider text-manila-subsurface">
+    Mission Completion Rate
+  </div>
+<div class="mt-3 pt-2 border-t-2 border-white/20 font-mono text-[10px] text-white/70 font-semibold">
+    With live radio backup hotline
+  </div>
+</div>
+<!-- Counter 4 (Monthly Bounty Jackpot) -->
+<div class="bg-secondary text-white p-5 border-2 border-primary shadow-[4px_4px_0px_#111] relative overflow-hidden">
+<div class="absolute right-2 top-2 font-mono text-xs text-white font-black">#BOUNTY</div>
+<div class="font-mono text-3xl sm:text-4xl font-black text-white tracking-tight mb-1">
+    €100
+  </div>
+<div class="font-mono text-xs font-black uppercase tracking-wider text-white">
+    Monthly Bounty Jackpot
+  </div>
+<div class="mt-3 pt-2 border-t-2 border-white/30 font-mono text-[10px] text-white font-bold">
+    Awarded to #1 timed squad each month
+  </div>
+</div></div>
+</div>
+</div>
+</section>
+<!-- ================= FOOTER ================= -->
+<footer class="w-full bg-surface border-t-2 border-primary pt-12 pb-8 px-6 lg:px-10 text-typewriter-subtext font-sans">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-10 pb-8 border-b border-dossier-border">
+<!-- Col 1: Brand Notice -->
+<div class="lg:col-span-2">
+<div class="flex items-center gap-2 mb-3">
+<div class="w-6 h-6 bg-primary text-manila-surface flex items-center justify-center font-mono font-bold text-xs rounded-sm">
+            CC
+          </div>
+<span class="font-extrabold text-base tracking-tight text-primary uppercase">CASE CLOSED</span>
+</div>
+<p class="font-sans text-xs text-typewriter-subtext leading-relaxed max-w-sm mb-4">
+          Tactical street-level detective missions merging mechanical physical props with geolocation audio surveillance.
+        </p>
+<div class="font-mono text-[11px] text-primary font-semibold">
+          DISPATCH RADIO: <span class="text-secondary font-bold">142.80 MHz // SEC-04</span>
+</div>
+</div>
+<!-- Col 2: Games by City -->
+<div>
+<div class="font-mono text-xs font-bold text-primary uppercase tracking-wider mb-3">GAMES BY CITY</div>
+<ul class="space-y-2 font-mono text-xs">
+<li class=""><a class="hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="text-secondary">▸</span> Blagoevgrad [04 Cases]</a></li>
+<li class=""><a class="hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="text-secondary">▸</span> Sofia [Launching Q3]</a></li>
+<li class=""><a class="hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="text-secondary">▸</span> Plovdiv [Old Town Trial]</a></li>
+<li class=""><a class="hover:text-primary transition-colors text-typewriter-subtext opacity-75" href="#">Request New Sector →</a></li>
+</ul>
+</div>
+<!-- Col 3: Intel & Awards -->
+<div>
+<div class="font-mono text-xs font-bold text-primary uppercase tracking-wider mb-3">INTELLIGENCE</div>
+<ul class="space-y-2 font-mono text-xs">
+<li class=""><a class="hover:text-primary transition-colors" href="#">How It Works</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Leaderboard Registry</a></li>
+<li class=""><a class="hover:text-primary transition-colors text-secondary font-bold" href="#">Monthly Awards Rules (€100)</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Squad Booking FAQ</a></li>
+</ul>
+</div>
+<!-- Col 4: Precinct Support -->
+<div>
+<div class="font-mono text-xs font-bold text-primary uppercase tracking-wider mb-3">DISPATCH VAULT</div>
+<ul class="space-y-2 font-mono text-xs">
+<li class=""><a class="hover:text-primary transition-colors" href="#">Field Support Hotline</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Agent Terms &amp; Protocols</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Evidence Vault Access</a></li>
+<li class=""><a class="hover:text-primary transition-colors" href="#">Corporate Syndicate Events</a></li>
+</ul>
+</div>
+</div>
+<!-- Legal & Copyright Line -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-typewriter-subtext">
+<div class="">
+        © 2025 CASE CLOSED DETECTIVE BUREAU. ALL RIGHTS RESERVED.
+      </div>
+<div class="flex items-center gap-4">
+
+
+</div>
+</div>
+</div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,308 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #000;
+}
+
+.hero-page {
+    min-height: 100vh;
+    color: white;
+    background: linear-gradient(to right, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.78) 45%, rgba(0,0,0,0.42) 100%), url('/images/detective-bg.jpg') center center / cover no-repeat;
+    position: relative;
+    padding: 24px 48px 48px 48px;
+    box-sizing: border-box;
+}
+
+.hero-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.hero-logo img {
+    width: 92px;
+    height: auto;
+    display: block;
+}
+
+.hero-nav {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+    flex: 1;
+    margin-left: 36px;
+}
+
+    .hero-nav a {
+        color: white;
+        text-decoration: none;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        position: relative;
+        padding-bottom: 8px;
+    }
+
+        .hero-nav a.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 3px;
+            background: white;
+        }
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+    .hero-actions a {
+        color: white;
+        text-decoration: none;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+.hero-content {
+    max-width: 760px;
+    margin-top: 120px;
+    margin-left: 130px;
+}
+
+.hero-line {
+    width: 680px;
+    max-width: 100%;
+    height: 2px;
+    background: rgba(255,255,255,0.9);
+    margin-bottom: 34px;
+}
+
+.hero-content h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 68px;
+    line-height: 1.08;
+    font-weight: 500;
+    margin: 0 0 28px 0;
+    letter-spacing: 0.5px;
+}
+
+.hero-subtitle {
+    font-size: 28px;
+    line-height: 1.35;
+    font-weight: 700;
+    margin-bottom: 42px;
+    max-width: 760px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 220px;
+    height: 74px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 800;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+}
+
+.btn-primary {
+    background: white;
+    color: black;
+    border: 2px solid white;
+}
+
+    .btn-primary:hover {
+        background: #dcdcdc;
+        border-color: #dcdcdc;
+    }
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+    .btn-outline:hover {
+        background: rgba(255,255,255,0.1);
+    }
+
+/* ── Games page ─────────────────────────────────────────────── */
+
+.games-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 80px;
+}
+
+.games-content h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 58px;
+    font-weight: 500;
+    color: white;
+    margin: 0 0 16px 0;
+    letter-spacing: 1px;
+}
+
+.games-subtitle {
+    font-size: 20px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 64px;
+    max-width: 640px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.game-card {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 4px;
+    padding: 36px 32px 28px;
+    text-decoration: none;
+    color: white;
+    transition: background 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+    min-height: 320px;
+}
+
+    .game-card:hover {
+        background: rgba(255,255,255,0.09);
+        border-color: rgba(255,255,255,0.45);
+        transform: translateY(-4px);
+        color: white;
+    }
+
+.game-card__number {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 24px;
+}
+
+.game-card__body {
+    flex: 1;
+}
+
+.game-card__title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 32px;
+    font-weight: 500;
+    margin: 0 0 16px 0;
+    letter-spacing: 1px;
+}
+
+.game-card__desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.6);
+    margin: 0;
+}
+
+.game-card__footer {
+    margin-top: 36px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 20px;
+}
+
+.game-card__cta {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: white;
+}
+
+@media (max-width: 900px) {
+    .games-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .games-content h1 {
+        font-size: 40px;
+    }
+}
+
+/* ── End Games page ─────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+    .hero-header {
+        flex-wrap: wrap;
+    }
+
+    .hero-nav {
+        margin-left: 0;
+        gap: 24px;
+        flex-wrap: wrap;
+    }
+
+    .hero-content {
+        margin-left: 0;
+        margin-top: 80px;
+    }
+
+        .hero-content h1 {
+            font-size: 48px;
+        }
+
+    .hero-subtitle {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-page {
+        padding: 20px;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.72) 50%, rgba(0,0,0,0.60) 100%), url('/images/detective-bg.jpg') center center / cover no-repeat;
+    }
+
+    .hero-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-actions {
+        gap: 14px;
+    }
+
+    .hero-nav a {
+        font-size: 18px;
+    }
+
+    .hero-content {
+        margin-top: 48px;
+    }
+
+        .hero-content h1 {
+            font-size: 36px;
+        }
+
+    .hero-subtitle {
+        font-size: 18px;
+    }
+
+    .btn {
+        min-width: 180px;
+        height: 60px;
+        font-size: 20px;
+    }
+}

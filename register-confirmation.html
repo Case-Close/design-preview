@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bg" class="scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Check your email — CASE CLOSED</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
+
+    <script>
+        // Inline theme init — runs before CSS paints to prevent flash
+        (function () {
+            var saved = localStorage.getItem('cc-theme');
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (saved === null && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        // ── Light theme (default) ──
+                        "surface":               "#F6F5F0",
+                        "canvas-base":           "#F4F3EE",
+                        "manila-surface":        "#FDFCF7",
+                        "manila-subsurface":     "#EDE8DF",
+                        "dossier-border":        "#D2CCC0",
+                        "dossier-border-strong": "#121316",
+                        "primary":               "#121316",
+                        "secondary":             "#B51A1E",
+                        "secondary-hover":       "#941317",
+                        "secondary-container":   "#FDE8E8",
+                        "typewriter-ink":        "#121316",
+                        "typewriter-subtext":    "#4F535B",
+                        "gold":                  "#C8971A",
+                        "silver":                "#7A8FA0",
+                        "bronze":                "#A0603A"
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="stylesheet" href="css/site.css" />
+    
+</head>
+
+<body class="bg-surface font-sans text-primary antialiased min-h-screen flex flex-col dark:bg-[#121316] dark:text-[#FDFCF7]">
+
+<!-- ═══════════════ STICKY HEADER ═══════════════ -->
+<header b-jabq2d7uqs data-sticky class="sticky top-0 h-14 w-full border-b border-dossier-border dark:border-[#2A2D35] bg-manila-surface dark:bg-[#1A1C22] px-4 sm:px-6 flex items-center justify-between z-50 flex-shrink-0 transition-colors duration-200">
+
+    <!-- Brand -->
+    <a class="flex items-center gap-2.5 no-underline flex-shrink-0" href="index.html">
+        <div b-jabq2d7uqs class="w-8 h-8 bg-primary dark:bg-[#FDFCF7] text-manila-surface dark:text-[#121316] flex items-center justify-center font-mono font-black text-sm tracking-tighter shadow-[2px_2px_0px_#B51A1E] flex-shrink-0">CC</div>
+        <div b-jabq2d7uqs class="hidden sm:flex flex-col">
+            <span b-jabq2d7uqs class="font-extrabold text-sm tracking-tight text-primary dark:text-[#FDFCF7] uppercase leading-none">CASE CLOSED</span>
+            <span b-jabq2d7uqs class="font-mono text-[9px] text-typewriter-subtext dark:text-[#6B7180] uppercase tracking-widest leading-tight">BUREAU DIVISION // EST. 1989</span>
+        </div>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav b-jabq2d7uqs class="hidden md:flex items-center gap-1 font-mono text-xs font-semibold tracking-wider text-typewriter-subtext dark:text-[#8D919B] uppercase">
+        <a class="nav-link px-3 py-1.5 transition-colors hover:text-primary dark:hover:text-[#FDFCF7] " href="index.html">&#x41D;&#x410;&#x427;&#x410;&#x41B;&#x41E;</a>
+
+        <a class="nav-link px-3 py-1.5 transition-colors hover:text-primary dark:hover:text-[#FDFCF7] " href="design/case_closed_games_catalog_brutalist_desktop/code.html">
+            &#x418;&#x413;&#x420;&#x418;
+        </a>
+
+        <a class="nav-link px-3 py-1.5 transition-colors hover:text-primary dark:hover:text-[#FDFCF7] " href="about.html">&#x41E;&#x422;&#x41D;&#x41E;&#x421;&#x41D;&#x41E;</a>
+
+        <a class="nav-link px-3 py-1.5 transition-colors hover:text-primary dark:hover:text-[#FDFCF7] flex items-center gap-2 " href="awards.html">
+            &#x41A;&#x41B;&#x410;&#x421;&#x410;&#x426;&#x418;&#x42F;
+            <span b-jabq2d7uqs class="font-mono text-[9px] font-extrabold bg-secondary text-white px-1.5 py-0.5 tracking-normal">🏆 €100</span>
+        </a>
+    </nav>
+
+    <!-- Right controls -->
+    <div b-jabq2d7uqs class="flex items-center gap-2">
+
+        <!-- Language toggle -->
+        <form method="post" class="inline" action="#">
+            
+            <input b-jabq2d7uqs type="hidden" name="returnUrl" value="/Account/RegisterConfirmation" />
+            <input b-jabq2d7uqs type="hidden" name="culture" value="en" />
+            <button b-jabq2d7uqs type="submit"
+                    class="font-mono text-[11px] font-bold uppercase tracking-wider px-2 py-1.5 border border-dossier-border dark:border-[#363A45] text-primary dark:text-[#FDFCF7] hover:bg-manila-subsurface dark:hover:bg-[#262932] transition-colors flex items-center gap-1 cursor-pointer shadow-[1px_1px_0px_#121316] dark:shadow-[1px_1px_0px_#000]">
+                <span b-jabq2d7uqs class="material-symbols-outlined text-[13px]">language</span>
+                <span b-jabq2d7uqs class="hidden sm:inline">[ BG ]</span>
+            </button>
+        </form>
+
+        <!-- Dark / Light theme toggle -->
+        <button b-jabq2d7uqs id="theme-toggle-btn"
+                aria-label="Switch to dark mode"
+                class="w-8 h-8 flex items-center justify-center border border-dossier-border dark:border-[#363A45] text-primary dark:text-[#FDFCF7] hover:bg-manila-subsurface dark:hover:bg-[#262932] transition-colors cursor-pointer shadow-[1px_1px_0px_#121316] dark:shadow-[1px_1px_0px_#000]">
+            <span b-jabq2d7uqs id="theme-toggle-icon" class="material-symbols-outlined text-[15px]">dark_mode</span>
+        </button>
+
+        <!-- Mobile hamburger -->
+        <button b-jabq2d7uqs id="mobile-menu-btn"
+                aria-label="Open menu" aria-expanded="false"
+                class="md:hidden w-8 h-8 flex items-center justify-center border border-dossier-border dark:border-[#363A45] text-primary dark:text-[#FDFCF7] hover:bg-manila-subsurface dark:hover:bg-[#262932] transition-colors cursor-pointer">
+            <span b-jabq2d7uqs class="material-symbols-outlined text-[18px]">menu</span>
+        </button>
+
+        <!-- Auth controls -->
+            <a class="font-mono text-xs font-bold uppercase tracking-wider px-3 py-1.5 bg-primary dark:bg-[#FDFCF7] hover:bg-secondary dark:hover:bg-secondary text-manila-surface dark:text-[#121316] dark:hover:text-white border border-dossier-border-strong dark:border-[#FDFCF7] transition-colors flex items-center gap-1.5 shadow-[2px_2px_0px_#B51A1E]" href="login.html">
+                <span b-jabq2d7uqs class="material-symbols-outlined text-[14px]">lock_open</span>
+                <span b-jabq2d7uqs>&#x412;&#x425;&#x41E;&#x414;</span>
+            </a>
+    </div>
+</header>
+
+<!-- ═══════════════ MOBILE NAV DRAWER ═══════════════ -->
+<div b-jabq2d7uqs id="mobile-menu" class="mobile-menu md:hidden bg-manila-surface dark:bg-[#1A1C22] border-b border-dossier-border dark:border-[#2A2D35]">
+    <nav b-jabq2d7uqs class="flex flex-col px-4 py-3 gap-0 font-mono text-sm font-semibold tracking-wider text-typewriter-subtext dark:text-[#8D919B] uppercase">
+        <a class="py-3 border-b border-dossier-border dark:border-[#2A2D35] hover:text-primary dark:hover:text-[#FDFCF7] transition-colors " href="index.html">&#x41D;&#x410;&#x427;&#x410;&#x41B;&#x41E;</a>
+        <a class="py-3 border-b border-dossier-border dark:border-[#2A2D35] hover:text-primary dark:hover:text-[#FDFCF7] transition-colors " href="design/case_closed_games_catalog_brutalist_desktop/code.html">&#x418;&#x413;&#x420;&#x418;</a>
+        <a class="py-3 border-b border-dossier-border dark:border-[#2A2D35] hover:text-primary dark:hover:text-[#FDFCF7] transition-colors " href="about.html">&#x41E;&#x422;&#x41D;&#x41E;&#x421;&#x41D;&#x41E;</a>
+        <a class="py-3 flex items-center gap-2 hover:text-primary dark:hover:text-[#FDFCF7] transition-colors " href="awards.html">
+            &#x41A;&#x41B;&#x410;&#x421;&#x410;&#x426;&#x418;&#x42F;
+            <span b-jabq2d7uqs class="font-mono text-[9px] font-extrabold bg-secondary text-white px-1.5 py-0.5">🏆 €100</span>
+        </a>
+    </nav>
+</div>
+
+<!-- PAGE BODY -->
+<main b-jabq2d7uqs role="main" class="flex-1 flex flex-col">
+    
+<div class="container" style="max-width: 420px; margin-top: 80px;">
+    <div class="card shadow-sm" style="background: #1a1a2e; border: 1px solid #333; border-radius: 12px;">
+        <div class="card-body p-4 text-center">
+            <h2 class="mb-3" style="color: #f0c040;">Check your email</h2>
+            <p style="color: #ccc;">
+                We've sent a confirmation link to your email address. Click the link to activate your account before logging in.
+            </p>
+            <a style="color: #f0c040;" href="login.html">Back to Login</a>
+        </div>
+    </div>
+</div>
+
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer b-jabq2d7uqs class="w-full bg-canvas-base dark:bg-[#0F1014] border-t border-dossier-border dark:border-[#2A2D35] pt-12 pb-8 px-6 lg:px-10 text-typewriter-subtext dark:text-[#6B7180] font-sans">
+    <div b-jabq2d7uqs class="max-w-7xl mx-auto">
+        <div b-jabq2d7uqs class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10 pb-8 border-b border-dossier-border dark:border-[#2A2D35]">
+
+            <div b-jabq2d7uqs class="col-span-2 md:col-span-1">
+                <div b-jabq2d7uqs class="flex items-center gap-2 mb-3">
+                    <div b-jabq2d7uqs class="w-6 h-6 bg-primary dark:bg-[#FDFCF7] text-manila-surface dark:text-[#121316] flex items-center justify-center font-mono font-bold text-xs shadow-[2px_2px_0px_#B51A1E]">CC</div>
+                    <span b-jabq2d7uqs class="font-extrabold text-sm tracking-tight text-primary dark:text-[#FDFCF7] uppercase">CASE CLOSED</span>
+                </div>
+                <p b-jabq2d7uqs class="font-sans text-xs leading-relaxed max-w-sm mb-4">
+                    &#x414;&#x435;&#x442;&#x435;&#x43A;&#x442;&#x438;&#x432;&#x441;&#x43A;&#x430; &#x438;&#x433;&#x440;&#x430; &#x43D;&#x430; &#x436;&#x438;&#x432;&#x43E; &#x432; &#x440;&#x435;&#x430;&#x43B;&#x43D;&#x438;&#x442;&#x435; &#x443;&#x43B;&#x438;&#x446;&#x438; &#x43D;&#x430; &#x411;&#x43B;&#x430;&#x433;&#x43E;&#x435;&#x432;&#x433;&#x440;&#x430;&#x434;. &#x424;&#x438;&#x437;&#x438;&#x447;&#x435;&#x441;&#x43A;&#x438; &#x440;&#x435;&#x43A;&#x432;&#x438;&#x437;&#x438;&#x442;&#x438;, GPS &#x43A;&#x43E;&#x43E;&#x440;&#x434;&#x438;&#x43D;&#x430;&#x442;&#x438;, &#x20AC;100 &#x43C;&#x435;&#x441;&#x435;&#x447;&#x43D;&#x430; &#x43D;&#x430;&#x433;&#x440;&#x430;&#x434;&#x430;.
+                </p>
+            </div>
+
+            <div b-jabq2d7uqs>
+                <div b-jabq2d7uqs class="font-mono text-xs font-bold text-primary dark:text-[#FDFCF7] uppercase tracking-wider mb-3">&#x418;&#x413;&#x420;&#x418;</div>
+                <ul b-jabq2d7uqs class="space-y-2 font-mono text-xs">
+                    <li b-jabq2d7uqs><a class="hover:text-primary dark:hover:text-[#FDFCF7] transition-colors flex items-center gap-1.5" href="design/case_closed_games_catalog_brutalist_desktop/code.html"><span b-jabq2d7uqs class="text-secondary">▸</span> &#x411;&#x43B;&#x430;&#x433;&#x43E;&#x435;&#x432;&#x433;&#x440;&#x430;&#x434; &#x2014; 3 &#x438;&#x433;&#x440;&#x438;</a></li>
+                    <li b-jabq2d7uqs><a b-jabq2d7uqs class="hover:text-primary dark:hover:text-[#FDFCF7] transition-colors flex items-center gap-1.5" href="#"><span b-jabq2d7uqs class="text-secondary">▸</span> &#x421;&#x43E;&#x444;&#x438;&#x44F; &#x2014; &#x441;&#x43A;&#x43E;&#x440;&#x43E;</a></li>
+                </ul>
+            </div>
+
+            <div b-jabq2d7uqs>
+                <div b-jabq2d7uqs class="font-mono text-xs font-bold text-primary dark:text-[#FDFCF7] uppercase tracking-wider mb-3">&#x418;&#x41D;&#x424;&#x41E;&#x420;&#x41C;&#x410;&#x426;&#x418;&#x42F;</div>
+                <ul b-jabq2d7uqs class="space-y-2 font-mono text-xs">
+                    <li b-jabq2d7uqs><a class="hover:text-primary dark:hover:text-[#FDFCF7] transition-colors" href="about.html">&#x41A;&#x430;&#x43A; &#x440;&#x430;&#x431;&#x43E;&#x442;&#x438;</a></li>
+                    <li b-jabq2d7uqs><a class="hover:text-primary dark:hover:text-[#FDFCF7] transition-colors" href="awards.html">&#x41A;&#x43B;&#x430;&#x441;&#x430;&#x446;&#x438;&#x44F;</a></li>
+                    <li b-jabq2d7uqs><a class="text-secondary font-bold" href="awards.html">€100 &#x43D;&#x430;&#x433;&#x440;&#x430;&#x434;&#x430;</a></li>
+                </ul>
+            </div>
+
+            <div b-jabq2d7uqs>
+                <div b-jabq2d7uqs class="font-mono text-xs font-bold text-primary dark:text-[#FDFCF7] uppercase tracking-wider mb-3">&#x41A;&#x41E;&#x41D;&#x422;&#x410;&#x41A;&#x422;&#x418;</div>
+                <ul b-jabq2d7uqs class="space-y-2 font-mono text-xs">
+                    <li b-jabq2d7uqs><a class="hover:text-primary dark:hover:text-[#FDFCF7] transition-colors" href="contact.html">&#x421;&#x432;&#x44A;&#x440;&#x436;&#x438; &#x441;&#x435; &#x441; &#x43D;&#x430;&#x441;</a></li>
+                    <li b-jabq2d7uqs><span b-jabq2d7uqs class="opacity-70">contact@caseclosed.bg</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div b-jabq2d7uqs class="flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px]">
+            <div b-jabq2d7uqs>© 2026 CASE CLOSED. &#x412;&#x421;&#x418;&#x427;&#x41A;&#x418; &#x41F;&#x420;&#x410;&#x412;&#x410; &#x417;&#x410;&#x41F;&#x410;&#x417;&#x415;&#x41D;&#x418;.</div>
+            <div b-jabq2d7uqs class="text-typewriter-subtext dark:text-[#6B7180]">Blagoevgrad, Bulgaria</div>
+        </div>
+    </div>
+</footer>
+
+<script src="js/site.js"></script>
+
+</body>
+</html>
